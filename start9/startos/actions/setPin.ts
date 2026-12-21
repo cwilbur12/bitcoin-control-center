@@ -41,7 +41,7 @@ export const setPin = sdk.Action.withInput(
     await sdk.SubContainer.withTemp(
       effects,
       { imageId: 'main' },
-      sdk.Mounts.of().mountVolume({ volumeId: 'main', subpath: null, mountpoint: '/data', readonly: false }),
+      sdk.Mounts.of().mountVolume({ volume: sdk.volumes.main, subpath: null, mountpoint: '/data', readonly: false }),
       'set-pin',
       async (subcontainer) =>
         subcontainer.execFail(['node', '/app/dist/cli.js', 'set-pin'], {

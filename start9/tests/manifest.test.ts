@@ -7,3 +7,9 @@ it('keeps the StartOS package ID and data volume', () => {
   expect(manifest.id).toBe('hoseki-sentinel')
   expect(manifest.volumes).toEqual(['main'])
 })
+
+it('targets StartOS 0.4.3 with English fallback and private storage', () => {
+  expect(manifest.osVersion).toBe('0.4.3')
+  expect(manifest.defaultLocale).toBe('en_US')
+  expect(manifest.sharedVolumes).toBe(false)
+})

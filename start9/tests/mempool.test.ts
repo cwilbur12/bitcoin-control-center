@@ -32,11 +32,19 @@ function effectsForBinding(
             bindings: {
               [internalPort]: {
                 addresses: {
-                  available: available.map((address) => ({
-                    ...address,
-                    public: false,
-                    metadata: { kind: 'ipv4', gateway: 'lxcbr0' },
-                  })),
+                  available: available.flatMap((address) => [
+                    {
+                      ...address,
+                      hostname: '10.0.3.1',
+                      public: false,
+                      metadata: { kind: 'ipv4', gateway: 'lxcbr0' },
+                    },
+                    {
+                      ...address,
+                      public: false,
+                      metadata: { kind: 'private-domain', gateways: ['lxcbr0'] },
+                    },
+                  ]),
                   enabled: [],
                   disabled: [],
                   lanEnabled: [],
@@ -57,8 +65,8 @@ function effectsForBinding(
   return effects as T.Effects
 }
 
-const plainMempool = { hostname: '10.0.3.1', port: 8080, ssl: false }
-const tlsMempool = { hostname: '10.0.3.1', port: 8443, ssl: true }
+const plainMempool = { hostname: 'startos.internal', port: 8080, ssl: false }
+const tlsMempool = { hostname: 'startos.internal', port: 8443, ssl: true }
 const effectsForMempool = (available: BridgeHost[] | null): T.Effects =>
   effectsForBinding('mempool', 'main', 8080, available)
 const effectsForElectrs = (available: BridgeHost[] | null): T.Effects =>
@@ -72,10 +80,12 @@ it('publishes Electrs and mempool as required running dependencies', () => {
   expect(Object.keys(manifest.dependencies).sort()).toEqual(['electrs', 'mempool'])
 })
 it('uses the installed mempool bridge endpoint without hardcoding its address', async () => {
-  await expect(resolveMempoolUrl(effectsForMempool([plainMempool]))).resolves.toBe('http://10.0.3.1:8080')
+  await expect(resolveMempoolUrl(effectsForMempool([plainMempool]))).resolves.toBe('http://startos.internal:8080')
 })
 it('prefers the plain HTTP bridge address even when a TLS address is listed first', async () => {
-  await expect(resolveMempoolUrl(effectsForMempool([tlsMempool, plainMempool]))).resolves.toBe('http://10.0.3.1:8080')
+  await expect(resolveMempoolUrl(effectsForMempool([tlsMempool, plainMempool]))).resolves.toBe(
+    'http://startos.internal:8080',
+  )
 })
 it('uses public mempool when the service is absent', async () => {
   await expect(resolveMempoolUrl(effectsForMempool(null))).resolves.toBe('https://mempool.space')
@@ -90,11 +100,11 @@ it('uses the plaintext Electrs bridge port assigned by StartOS', async () => {
   await expect(
     resolveElectrs(
       effectsForElectrs([
-        { hostname: '10.0.3.1', port: 50002, ssl: true },
-        { hostname: '10.0.3.1', port: 50101, ssl: false },
+        { hostname: 'startos.internal', port: 50002, ssl: true },
+        { hostname: 'startos.internal', port: 50101, ssl: false },
       ]),
     ),
-  ).resolves.toEqual({ host: '10.0.3.1', port: '50101' })
+  ).resolves.toEqual({ host: 'startos.internal', port: '50101' })
 })
 it('stays offline on loopback while Electrs is absent, rather than whatever holds port 50001', async () => {
   const effects = effectsForElectrs(null)
