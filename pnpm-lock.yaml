@@ -111,7 +111,7 @@ importers:
         version: 5.3.1
       '@hookform/resolvers':
         specifier: 5.9.1
-        version: 5.9.1(@sinclair/typebox@0.34.52)(@standard-schema/spec@1.1.0)(ajv@8.18.0)(react-hook-form@7.93.0(@types/react@18.3.31)(react@19.3.1))(valibot@1.5.0(@typescript/typescript6@6.0.2))(zod@4.6.7)
+        version: 5.9.1(@sinclair/typebox@0.34.52)(@standard-schema/spec@1.1.0)(ajv@8.18.0)(react-hook-form@7.93.0(@types/react@18.3.31)(react@19.3.1))(valibot@1.6.0(@typescript/typescript6@6.0.2))(zod@4.6.7)
       '@ledgerhq/hw-app-btc':
         specifier: 10.22.1
         version: 10.22.1
@@ -146,8 +146,8 @@ importers:
         specifier: 10.45.3
         version: 10.45.3
       bip32:
-        specifier: 4.0.0
-        version: 4.0.0
+        specifier: 5.0.1
+        version: 5.0.1(@typescript/typescript6@6.0.2)
       bip322-js:
         specifier: 4.0.1
         version: 4.0.1(@typescript/typescript6@6.0.2)
@@ -168,7 +168,7 @@ importers:
         version: 10.6.0
       drizzle-orm:
         specifier: 1.0.0-rc.4
-        version: 1.0.0-rc.4(@libsql/client@0.18.0)(@sinclair/typebox@0.34.52)(valibot@1.5.0(@typescript/typescript6@6.0.2))(zod@4.6.7)
+        version: 1.0.0-rc.4(@libsql/client@0.18.0)(@sinclair/typebox@0.34.52)(valibot@1.6.0(@typescript/typescript6@6.0.2))(zod@4.6.7)
       ecpair:
         specifier: 2.1.0
         version: 2.1.0
@@ -3357,6 +3357,10 @@ packages:
   bip32@4.0.0:
     resolution: {integrity: sha512-aOGy88DDlVUhspIXJN+dVEtclhIsfAUppD43V0j40cPTld3pv/0X/MlrZSZ6jowIaQQzFwP8M6rFU2z2mVYjDQ==}
     engines: {node: '>=6.0.0'}
+
+  bip32@5.0.1:
+    resolution: {integrity: sha512-PWlHIAgYCfVhwqNpZyeakHXuLAGyN6rEQZnhxHxKI3BoFJRVWLl26455fhRlHsmbYcV986HqtPnt33Edu5sTCw==}
+    engines: {node: '>=18.0.0'}
 
   bip68@1.0.4:
     resolution: {integrity: sha512-O1htyufFTYy3EO0JkHg2CLykdXEtV2ssqw47Gq9A0WByp662xpJnMEB9m43LZjsSDjIAOozWRExlFQk2hlV1XQ==}
@@ -6708,8 +6712,8 @@ packages:
   util@0.12.5:
     resolution: {integrity: sha512-kZf/K6hEIrWHI6XqOFUiiMa+79wE/D8Q+NCNAWclkyg3b4d2k7s0QGepNjiABc+aR3N1PAyHL7p6UcLY6LmrnA==}
 
-  valibot@1.5.0:
-    resolution: {integrity: sha512-nil6AkP2TChWL43Z5uJ6GTxX01CUA+g8LWUM+N/rB9NBbkUMaUsi9PUNzlUPgoKASgmx9f7eGOYpJ04/fSa6FQ==}
+  valibot@1.6.0:
+    resolution: {integrity: sha512-r8Cpu38zehdfONp8KbtWDDAFR3S3sklmSm0hAn61yC5WUKJvMr4LTds+c3kQqkjw4bKliHlo29doqZk0mbiTXQ==}
     peerDependencies:
       typescript: '>=5'
     peerDependenciesMeta:
@@ -8318,7 +8322,7 @@ snapshots:
 
   '@fontsource/roboto-mono@5.3.1': {}
 
-  '@hookform/resolvers@5.9.1(@sinclair/typebox@0.34.52)(@standard-schema/spec@1.1.0)(ajv@8.18.0)(react-hook-form@7.93.0(@types/react@18.3.31)(react@19.3.1))(valibot@1.5.0(@typescript/typescript6@6.0.2))(zod@4.6.7)':
+  '@hookform/resolvers@5.9.1(@sinclair/typebox@0.34.52)(@standard-schema/spec@1.1.0)(ajv@8.18.0)(react-hook-form@7.93.0(@types/react@18.3.31)(react@19.3.1))(valibot@1.6.0(@typescript/typescript6@6.0.2))(zod@4.6.7)':
     dependencies:
       '@standard-schema/utils': 0.3.0
       react-hook-form: 7.93.0(@types/react@18.3.31)(react@19.3.1)
@@ -8326,7 +8330,7 @@ snapshots:
       '@sinclair/typebox': 0.34.52
       '@standard-schema/spec': 1.1.0
       ajv: 8.18.0
-      valibot: 1.5.0(@typescript/typescript6@6.0.2)
+      valibot: 1.6.0(@typescript/typescript6@6.0.2)
       zod: 4.6.7
 
   '@humanfs/core@0.19.2':
@@ -9939,6 +9943,16 @@ snapshots:
       typeforce: 1.18.0
       wif: 2.0.6
 
+  bip32@5.0.1(@typescript/typescript6@6.0.2):
+    dependencies:
+      '@noble/hashes': 1.8.2
+      '@scure/base': 1.2.6
+      uint8array-tools: 0.0.8
+      valibot: 1.6.0(@typescript/typescript6@6.0.2)
+      wif: 5.0.0
+    transitivePeerDependencies:
+      - typescript
+
   bip68@1.0.4: {}
 
   bitcoinjs-lib@6.1.8:
@@ -9957,7 +9971,7 @@ snapshots:
       bip174: 3.0.1
       bs58check: 4.0.0
       uint8array-tools: 0.0.10
-      valibot: 1.5.0(@typescript/typescript6@6.0.2)
+      valibot: 1.6.0(@typescript/typescript6@6.0.2)
       varuint-bitcoin: 2.0.1
     transitivePeerDependencies:
       - typescript
@@ -10493,11 +10507,11 @@ snapshots:
       get-tsconfig: 4.14.3
       jiti: 2.7.0
 
-  drizzle-orm@1.0.0-rc.4(@libsql/client@0.18.0)(@sinclair/typebox@0.34.52)(valibot@1.5.0(@typescript/typescript6@6.0.2))(zod@4.6.7):
+  drizzle-orm@1.0.0-rc.4(@libsql/client@0.18.0)(@sinclair/typebox@0.34.52)(valibot@1.6.0(@typescript/typescript6@6.0.2))(zod@4.6.7):
     optionalDependencies:
       '@libsql/client': 0.18.0
       '@sinclair/typebox': 0.34.52
-      valibot: 1.5.0(@typescript/typescript6@6.0.2)
+      valibot: 1.6.0(@typescript/typescript6@6.0.2)
       zod: 4.6.7
 
   dunder-proto@1.0.1:
@@ -10515,7 +10529,7 @@ snapshots:
   ecpair@3.0.2(@typescript/typescript6@6.0.2):
     dependencies:
       uint8array-tools: 0.0.8
-      valibot: 1.5.0(@typescript/typescript6@6.0.2)
+      valibot: 1.6.0(@typescript/typescript6@6.0.2)
       wif: 5.0.0
     transitivePeerDependencies:
       - typescript
@@ -13960,7 +13974,7 @@ snapshots:
       is-typed-array: 1.1.15
       which-typed-array: 1.1.19
 
-  valibot@1.5.0(@typescript/typescript6@6.0.2):
+  valibot@1.6.0(@typescript/typescript6@6.0.2):
     optionalDependencies:
       typescript: '@typescript/typescript6@6.0.2'
 
