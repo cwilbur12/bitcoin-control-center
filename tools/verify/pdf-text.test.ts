@@ -13,6 +13,31 @@ function buildStreamObj(id: number, body: Buffer, compress: boolean): Buffer {
 }
 
 describe('extractPdfText', () => {
+  it.each([
+    ['direct', 's', 0x0d],
+    ['indirect', 's', 0x0d],
+    ['missing', 'p', 0x0a],
+    ['unresolved', 'p', 0x0a],
+    ['inconsistent', 'p', 0x0a],
+  ] as const)('preserves compressed line-ending bytes with a %s length', (kind, suffix, lastByte) => {
+    // The trailing PDF comment tunes the last byte of the zlib checksum.
+    const payload = deflateSync(`BT (Verify Savings) Tj ET %aaaaaa${suffix}`)
+    expect(payload.at(-1)).toBe(lastByte)
+    const lengths = {
+      direct: `/Length ${payload.length}`,
+      indirect: '/Length 2 0 R',
+      missing: '',
+      unresolved: '/Length 3 0 R',
+      inconsistent: '/Length 1',
+    }
+    const pdf = Buffer.concat([
+      Buffer.from(`%PDF-1.4\n1 0 obj\n<< /Filter /FlateDecode ${lengths[kind]} >>\nstream\r\n`),
+      payload,
+      Buffer.from(`\nendstream\nendobj\n2 0 obj\n${payload.length}\nendobj\n%%EOF\n`),
+    ])
+    expect(extractPdfText(pdf).text).toContain('Verify Savings')
+  })
+
   it('rejects non-PDF buffers', () => {
     const result = extractPdfText(Buffer.from('not a pdf', 'utf8'))
     expect(result.validHeader).toBe(false)
