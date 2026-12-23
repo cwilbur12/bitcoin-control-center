@@ -26,7 +26,7 @@
   },
   "dependencies": {
     "@bitcoinerlab/descriptors": "2.1.0",
-    "@bitcoinerlab/secp256k1": "1.1.1",
+    "@bitcoinerlab/secp256k1": "2.0.0",
     "@chakra-ui/anatomy": "2.3.4",
     "@chakra-ui/react": "2.8.2",
     "@date-fns/tz": "1.5.0",
