@@ -4,8 +4,8 @@ export const manifest = setupManifest({
   id: 'hoseki-sentinel',
   title: 'Bitcoin Control Center',
   license: 'Apache-2.0',
-  packageRepo: 'https://github.com/hoseki-inc/bitcoin-control-center',
-  upstreamRepo: 'https://github.com/hoseki-inc/bitcoin-control-center',
+  packageRepo: 'https://github.com/cwilbur12/bitcoin-control-center',
+  upstreamRepo: 'https://github.com/cwilbur12/bitcoin-control-center',
   marketingUrl: 'https://www.bitcoincontrolcenter.com',
   donationUrl: null,
   description: {

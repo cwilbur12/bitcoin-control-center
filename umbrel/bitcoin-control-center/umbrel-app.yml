@@ -19,8 +19,8 @@ dependencies:
   - bitcoin
   - electrs
   - mempool
-repo: https://github.com/hoseki-inc/bitcoin-control-center
-support: https://github.com/hoseki-inc/bitcoin-control-center/issues
+repo: https://github.com/cwilbur12/bitcoin-control-center
+support: https://github.com/cwilbur12/bitcoin-control-center/issues
 port: 3400
 gallery: []
 path: ''

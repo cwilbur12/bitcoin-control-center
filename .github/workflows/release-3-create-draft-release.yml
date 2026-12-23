@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 env:
-  APP_IMAGE: ghcr.io/hoseki-inc/bitcoin-control-center
+  APP_IMAGE: ghcr.io/cwilbur12/bitcoin-control-center
 
 # Release jobs and their reusable workflows cannot consume or publish shared caches.
 cache-mode: none
