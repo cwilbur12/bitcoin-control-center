@@ -87,23 +87,30 @@ function parseToUnicodeCmap(cmap: string): ToUnicodeMap {
   return { codeHexLength, entries }
 }
 
-function extractStreamBytes(raw: Buffer, startIndex: number, endIndex: number): Buffer {
-  let start = startIndex
-  if (raw[start] === 0x0d && raw[start + 1] === 0x0a) {
-    start += 2
-  } else if (raw[start] === 0x0a || raw[start] === 0x0d) {
-    start += 1
+function extractStreamBytes(body: string, header: string, end: number, integers: Map<string, number>): Buffer {
+  // Latin-1 keeps one character per byte, including binary FlateDecode data.
+  const start = header.length + 'stream'.length
+  const data = body.slice(start, end).replace(/^(?:\r\n?|\n)/, '')
+  const length = /\/Length\s+(\d+)(?:\s+(\d+)\s+R\b)?/.exec(header)
+  if (length) {
+    const [, value = '', generation] = length
+    const size = generation === undefined ? Number(value) : integers.get(`${value} ${generation}`)
+    if (size !== undefined && /^(?:\r\n?|\n)$/.test(data.slice(size))) {
+      return Buffer.from(data.slice(0, size), 'latin1')
+    }
   }
-  let end = endIndex
-  while (end > start && (raw[end - 1] === 0x0a || raw[end - 1] === 0x0d)) {
-    end -= 1
-  }
-  return raw.subarray(start, end)
+  // Without a usable length, remove only the separator before endstream.
+  return Buffer.from(data.replace(/(?:\r\n?|\n)$/, ''), 'latin1')
 }
 
 function parsePdfObjects(pdf: Buffer): Map<number, PdfObject> {
   const latin1 = pdf.toString('latin1')
   const objects = new Map<number, PdfObject>()
+  // Indirect lengths can be declared after the stream that references them.
+  const integers = new Map<string, number>()
+  for (const match of latin1.matchAll(/(\d+)\s+(\d+)\s+obj\s+(\d+)\s+endobj\b/g)) {
+    integers.set(`${match[1] ?? ''} ${match[2] ?? ''}`, Number(match[3]))
+  }
   const objPattern = /(\d+)\s+\d+\s+obj\b([\s\S]*?)endobj/g
 
   for (const match of objPattern[Symbol.matchAll](latin1)) {
@@ -116,9 +123,7 @@ function parsePdfObjects(pdf: Buffer): Map<number, PdfObject> {
       continue
     }
     const header = body.slice(0, streamRel)
-    const objStart = match.index
-    const bodyOffset = latin1.indexOf(body, objStart)
-    const bytes = extractStreamBytes(pdf, bodyOffset + streamRel + 'stream'.length, bodyOffset + endstreamRel)
+    const bytes = extractStreamBytes(body, header, endstreamRel, integers)
     let decoded: Buffer = bytes
     if (header.includes('/FlateDecode')) {
       try {

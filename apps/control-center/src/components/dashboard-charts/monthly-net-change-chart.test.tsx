@@ -51,6 +51,9 @@ async function withTestSetup(run: () => Promise<void>): Promise<void> {
   const rect = vi
     .spyOn(dom.window.Element.prototype, 'getBoundingClientRect')
     .mockReturnValue({ ...size, toJSON: () => size })
+  // Recharts sizes the container from its layout size, which jsdom reports as zero.
+  vi.spyOn(dom.window.HTMLDivElement.prototype, 'clientWidth', 'get').mockReturnValue(size.width)
+  vi.spyOn(dom.window.HTMLDivElement.prototype, 'clientHeight', 'get').mockReturnValue(size.height)
   // Vitest owns teardown so it has its own timeout and runs once, even after a test timeout.
   onTestFinished(async () => {
     try {

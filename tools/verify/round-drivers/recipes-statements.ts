@@ -6,6 +6,8 @@ import { z } from 'zod'
 import { extractPdfText } from '../pdf-text'
 import { type RecipeDriverApi, type RecipeDriverFn, nyDateOffset, statementDefaultOpeningDate } from './context'
 
+export const eurFooterPattern = /EUR values are approximate, using saved Bitcoin-\s*to-\s*EUR rates/
+
 const TxMapSchema = z.record(z.string(), z.number())
 const AccountIdsSchema = z.array(z.string())
 
@@ -303,7 +305,7 @@ export const STATEMENTS_RECIPES = {
       assert.equal(eurText.includes(token), true, `EUR PDF missing ${token}`)
     }
     assert.match(eurText, /APPROX\. EUR VALUE: EUR 1,307\.13/)
-    assert.match(eurText, /EUR values are approximate, using saved Bitcoin-to- ?EUR rates/)
+    assert.match(eurText, eurFooterPattern)
     assert.match(eurText, pdfRow('2026-02-05', '0\\.25000000', 'EUR', '0\\.75000000', '490\\.25', '1,470\\.75'))
     assert.match(eurText, pdfRow('2026-03-01', '0\\.10001000', 'EUR', '0\\.64999000', '198\\.32', '1,288\\.93'))
     await a.snap('Read EUR PDF')
