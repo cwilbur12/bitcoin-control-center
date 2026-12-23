@@ -101,7 +101,7 @@ if [[ -n "$RELEASE_IMAGE" ]]; then
     --build-arg "SENTINEL_RELEASE_VERSION=$SENTINEL_RELEASE_VERSION" \
     --provenance=false \
     --sbom=false \
-    --label "org.opencontainers.image.source=https://github.com/hoseki-inc/bitcoin-control-center" \
+    --label "org.opencontainers.image.source=https://github.com/cwilbur12/bitcoin-control-center" \
     --label "org.opencontainers.image.revision=$SOURCE_COMMIT" \
     --label "org.opencontainers.image.version=$RELEASE_VERSION" \
     --output "type=oci,dest=$RELEASE_IMAGE" \

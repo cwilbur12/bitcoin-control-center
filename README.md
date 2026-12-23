@@ -99,7 +99,7 @@ The root `package.json` pins pnpm through its `packageManager` field, so Corepac
 Clone the repository and enter its directory:
 
 ```bash
-git clone https://github.com/hoseki-inc/bitcoin-control-center.git
+git clone https://github.com/cwilbur12/bitcoin-control-center.git
 cd bitcoin-control-center
 ```
 

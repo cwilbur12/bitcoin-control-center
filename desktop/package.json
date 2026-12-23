@@ -5,7 +5,7 @@
   "description": "Local-first Bitcoin portfolio tracking and proof-of-reserves statements",
   "license": "Apache-2.0",
   "author": "Hoseki, Inc.",
-  "repository": "https://github.com/hoseki-inc/bitcoin-control-center",
+  "repository": "https://github.com/cwilbur12/bitcoin-control-center",
   "main": "app/main/index.js",
   "scripts": {
     "check": "tsc --project tsconfig.check.json && vitest run",

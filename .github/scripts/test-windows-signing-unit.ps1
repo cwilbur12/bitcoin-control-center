@@ -162,7 +162,7 @@ try {
 '@ | Set-Content -LiteralPath $jsonFile -Encoding utf8
 
     $env:PATH = "$binDir$([IO.Path]::PathSeparator)$($savedEnv['PATH'])"
-    $env:GITHUB_REPOSITORY = 'hoseki-inc/bitcoin-control-center'
+    $env:GITHUB_REPOSITORY = 'cwilbur12/bitcoin-control-center'
     $env:RUNNER_TEMP = $tmpDir
 
     Write-FakeGh $binDir 'fail-api'

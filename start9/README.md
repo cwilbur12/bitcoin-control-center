@@ -1,6 +1,6 @@
 # Bitcoin Control Center on StartOS
 
-> Upstream repository: https://github.com/hoseki-inc/bitcoin-control-center
+> Upstream repository: https://github.com/cwilbur12/bitcoin-control-center
 
 Bitcoin Control Center is packaged for StartOS as a local Sentinel backend and
 same-origin web application. It tracks watch-only Bitcoin accounts, exchange and
